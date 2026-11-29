@@ -1,0 +1,8 @@
+[{
+  "modid": "friendbot",
+  "name": "Friend Bot",
+  "description": "Oyuncu gibi sohbet eden arkadaş NPC",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "authorList": ["you"]
+}]
