@@ -15,18 +15,17 @@ jobs:
         run: |
           wget -q https://services.gradle.org/distributions/gradle-4.9-bin.zip
           sudo unzip -q gradle-4.9-bin.zip -d /opt
-      - name: Dosyalari listele
-        run: find . -not -path './.git/*' -type f | head -60
+      - name: Zip'i ac
+        run: |
+          unzip -o ./*.zip -d kaynak
+          find . -not -path './.git/*' | head -40
       - name: Derle
         run: |
-          if ls ./*.zip >/dev/null 2>&1; then unzip -o ./*.zip -d kaynak; fi
-          GRADLE=$(find . -name build.gradle -not -path './.git/*' | head -n1)
-          echo "build.gradle: $GRADLE"
-          test -n "$GRADLE"
-          cd "$(dirname "$GRADLE")"
+          DIR=$(dirname "$(find kaynak -name build.gradle | head -n1)")
+          echo "Proje klasoru: $DIR"
+          cd "$DIR"
           /opt/gradle-4.9/bin/gradle setupCIWorkspace build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: friendbot-jar
-          path: "**/build/libs/*.jar"
-          if-no-files-found: error
+          path: kaynak/**/build/libs/*.jar
